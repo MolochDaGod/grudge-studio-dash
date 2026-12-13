@@ -5,6 +5,7 @@ import {
   Trophy, Layers, Monitor, TableProperties, Search, Coins,
   Settings2, BookOpen, LogOut, Crosshair, Flame, Settings, Package, Boxes,
   UserCircle2, Link2, Shield, Globe, Share2, MessageSquare,
+  Terminal,
 } from "lucide-react";
 import { useAuth } from "../lib/auth-context";
 import { useGrudgePanel } from "./GrudgePanel";
@@ -74,6 +75,7 @@ const NAV = [
     section: "Infrastructure",
     items: [
       { href: "/services", label: "Services", icon: Server },
+      { href: "https://thebird.grudge-studio.com", label: "thebird Shell", icon: Terminal },
       { href: "/railway", label: "Railway Fleet", icon: Train },
       { href: "/deploy", label: "Deploy", icon: Rocket },
       { href: "/storage", label: "Object Storage", icon: HardDrive },
@@ -121,7 +123,7 @@ const NAV = [
 
 export default function Sidebar() {
   const [location] = useLocation();
-  const { user, logout } = useAuth();
+  const { user, logout, isAdmin, loginWithGrudgeId } = useAuth();
   const { open: openPanel, setActiveTab } = useGrudgePanel();
 
   return (
@@ -190,6 +192,10 @@ export default function Sidebar() {
         ))}
       </nav>
 
+<<<<<<< HEAD
+=======
+      {/* Footer — public dash; admin optional (grudachain / molochdadev) */}
+>>>>>>> 726a731 (thebird + legion pods + OpenInThebird + MCPs — session batch)
       <div className="p-3 border-t border-border space-y-2">
         <button
           type="button"
@@ -201,6 +207,7 @@ export default function Sidebar() {
         >
           <Shield size={12} /> Grudge Panel
         </button>
+<<<<<<< HEAD
         <div className="flex items-center justify-between">
           <span className="text-[0.6rem] text-muted-foreground truncate max-w-[8rem]">
             {user?.username || "Admin"}
@@ -212,6 +219,48 @@ export default function Sidebar() {
         <div className="text-[0.55rem] text-muted-foreground text-center flex items-center justify-center gap-1">
           <Link2 size={10} /> dash.grudge-studio.com
         </div>
+=======
+        {user ? (
+          <div className="space-y-1">
+            <div className="flex items-center justify-between">
+              <Link
+                href="/dashboard"
+                className="text-[0.6rem] text-primary no-underline truncate max-w-[120px]"
+                title={user.grudgeId || user.role}
+              >
+                {user.username}
+                {isAdmin ? " · admin" : ""}
+              </Link>
+              <button onClick={logout} className="p-1 rounded hover:bg-accent" title="Logout">
+                <LogOut size={12} className="text-muted-foreground hover:text-danger" />
+              </button>
+            </div>
+            <Link
+              href="/dashboard"
+              className="block text-[0.6rem] text-muted-foreground hover:text-primary no-underline"
+            >
+              Shared account hub →
+            </Link>
+          </div>
+        ) : (
+          <div className="space-y-1">
+            <span className="text-[0.6rem] text-muted-foreground block">
+              Grudge ID · shared fleet accounts
+            </span>
+            <button
+              type="button"
+              onClick={() => loginWithGrudgeId()}
+              className="w-full text-left px-2 py-1 rounded text-[0.6rem] text-muted-foreground hover:text-primary border border-border/60"
+              title="Sign in with id.grudge-studio.com"
+            >
+              Sign in (Grudge ID) →
+            </button>
+          </div>
+        )}
+        <div className="text-[0.55rem] text-muted-foreground text-center">
+          puter.grudge-studio.com
+        </div>
+>>>>>>> 726a731 (thebird + legion pods + OpenInThebird + MCPs — session batch)
       </div>
     </aside>
   );

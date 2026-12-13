@@ -1,0 +1,15 @@
+{
+  "name": "grudge-dash-mcp",
+  "version": "0.1.0",
+  "description": "thebird webserver exposing Grudge Studio dashboard capabilities over JSON-RPC MCP",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "thebird": {
+    "title": "Grudge Dash MCP",
+    "mount": "/sites/grudge-dash",
+    "mcp": "/__thebird/mcp/grudge-dash"
+  }
+}

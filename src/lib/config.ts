@@ -113,7 +113,9 @@ export type ServiceKey =
   | "forge"
   | "open-api"
   | "wallet"
-  | "info";
+  | "info"
+  | "thebird"
+  | "legion-fleet";
 
 export interface ServiceDef {
   key: ServiceKey;
@@ -257,6 +259,24 @@ export const SERVICES: ServiceDef[] = [
     layer: "edge",
     description: "launcher.grudge-studio.com — game launcher shell",
   },
+  {
+    key: "thebird",
+    name: "thebird (in-browser shell)",
+    url: "https://thebird.grudge-studio.com",
+    healthPath: "/__thebird/registry",
+    layer: "tools",
+    description: "WASM bash + git + sqlite + python + fx — admin terminal, Craft apps, MCP host",
+    notes: "COOP/COEP required. /__thebird/mcp/<id> exposes MCPs; /__thebird/events is SSE.",
+  },
+  {
+    key: "legion-fleet",
+    name: "Legion Fleet",
+    url: "https://thebird.grudge-studio.com",
+    healthPath: "/sites/legion-fleet/",
+    layer: "tools",
+    description: "Pod registry + router — spawnContinuation picks a free pod and returns its handoff note",
+    notes: "Lives as a thebird webserver; fleet count is the body of the HTML it serves.",
+  },
 ];
 
 export const SERVICE_LAYER_LABEL: Record<ServiceLayer, string> = {
@@ -354,6 +374,7 @@ export const GAME_DEPLOYMENTS: GameDeployment[] = [
     healthPath: "/",
     backends: ["auth", "api"],
     repo: "MolochDaGod/grudge-studio-dash",
+    dashPath: "/dashboard",
     tier: "studio",
     description: "Admin shell — accounts, game DBs, characters, Grudge Panel",
   },
@@ -611,9 +632,9 @@ export const GRUDGE_APPS: GrudgeApp[] = [
     id: "grudge-dash",
     name: "Grudge Studio Dashboard",
     description:
-      "Admin dashboard — left nav + right Grudge Panel (account, studio shortcuts, portal games). Merged with portal panel UX.",
+      "Studio dashboard — /dashboard Grudge ID login + shared fleet accounts; admin panel for operators.",
     category: "infra",
-    liveUrl: "https://dash.grudge-studio.com",
+    liveUrl: "https://puter.grudge-studio.com/dashboard",
     repo: "MolochDaGod/grudge-studio-dash",
     icon: "📊",
     embeddable: false,

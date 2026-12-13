@@ -1,0 +1,13 @@
+{
+  "name": "grudge-world-mcp",
+  "version": "0.1.0",
+  "description": "thebird webserver wrapping character-animator: registry reads, Mixamo bake, anim-pack publish",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": { "start": "node server.mjs" },
+  "thebird": {
+    "title": "Grudge World MCP",
+    "mount": "/sites/grudge-world",
+    "mcp": "/__thebird/mcp/grudge-world"
+  }
+}

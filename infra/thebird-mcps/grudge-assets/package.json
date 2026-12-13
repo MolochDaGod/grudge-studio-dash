@@ -1,0 +1,13 @@
+{
+  "name": "grudge-assets-mcp",
+  "version": "0.1.0",
+  "description": "thebird webserver wrapping ObjectStore, R2 CDN probes, the Three.js sanitize patch, and GLB QA scoring",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": { "start": "node server.mjs" },
+  "thebird": {
+    "title": "Grudge Assets MCP",
+    "mount": "/sites/grudge-assets",
+    "mcp": "/__thebird/mcp/grudge-assets"
+  }
+}

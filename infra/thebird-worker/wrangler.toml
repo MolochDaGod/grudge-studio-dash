@@ -1,0 +1,23 @@
+name = "thebird-host"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+routes = [
+  { pattern = "thebird.grudge-studio.com/*", zone_name = "grudge-studio.com" },
+]
+
+[[r2_buckets]]
+binding = "BIRD"
+bucket_name = "thebird-site"
+
+# Deploy:
+#   wrangler deploy
+#
+# Upload built thebird site to R2 (run from a thebird checkout):
+#   node scripts/build-pages.mjs
+#   wrangler r2 object put thebird-site/index.html --file=out/index.html
+#   # or sync whole dir:
+#   for f in $(find out -type f); do \
+#     key="${f#out/}"; \
+#     wrangler r2 object put "thebird-site/$key" --file="$f" --remote; \
+#   done

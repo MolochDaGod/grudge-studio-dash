@@ -1,0 +1,37 @@
+# Legion pod fleet — spin N pods locally; each registers with the
+# grudge-dash MCP at /__thebird/mcp/grudge-dash so fx and the dash can
+# see them.
+#
+#   docker compose up --scale legion=4
+#
+# One shared Docker network so pods can talk to the thebird host at
+# host.docker.internal:4173.
+
+name: legion-fleet
+
+services:
+  legion:
+    build: .
+    image: grudge/legion-pod:latest
+    # No fixed container_name — compose will number them legion-1, legion-2…
+    environment:
+      LEGION_ID: ${LEGION_ID:-auto}
+      LEGION_ROLE: ${LEGION_ROLE:-generalist}
+      POD_FLEET_URL: http://host.docker.internal:4173/__thebird/mcp/grudge-dash
+      THEBIRD_HOST: http://host.docker.internal:4173
+      # The pod never holds a long-lived user password. The agent brings
+      # a short-lived Grudge ID JWT per task.
+      GRUDGE_ID_JWKS: https://id.grudge-studio.com/.well-known/jwks.json
+    ports:
+      - "3000"      # openvscode-server (compose assigns a host port)
+      - "7777"      # pod MCP
+    volumes:
+      - pod-workspace:/home/workspace
+      - pod-cache:/home/openvscode-server/.cache
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  pod-workspace:
+  pod-cache:

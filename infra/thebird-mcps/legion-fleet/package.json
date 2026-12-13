@@ -1,0 +1,13 @@
+{
+  "name": "legion-fleet-mcp",
+  "version": "0.1.0",
+  "description": "thebird webserver that tracks Legion pods and forwards MCP calls to them",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": { "start": "node server.mjs" },
+  "thebird": {
+    "title": "Legion Fleet",
+    "mount": "/sites/legion-fleet",
+    "mcp": "/__thebird/mcp/legion-fleet"
+  }
+}
