@@ -87,13 +87,13 @@ const NAV = [
     items: [
       { 
         href: "https://www.spawn.co/@survival/grudge-links", 
-        label: "Grudge Social", 
+        label: "Grudge Links (golf)", 
         icon: MessageSquare, 
         external: true 
       },
       { 
         href: "https://www.spawn.co/@survival/grudges", 
-        label: "Grudges World", 
+        label: "Grudges", 
         icon: Globe, 
         external: true 
       },
@@ -104,14 +104,14 @@ const NAV = [
         external: true 
       },
       { 
-        href: "https://www.spawn.co/@survival/grudge-warlords-open-water", 
-        label: "Warlords Open Water", 
+        href: "https://www.spawn.co/@racalvin/grudge-lords", 
+        label: "Grudge Lords", 
         icon: Swords, 
         external: true 
       },
       { 
         href: "https://www.spawn.co/@racalvin/grudge-warlords", 
-        label: "Racalvin Warlords", 
+        label: "Grudge Warlords", 
         icon: Trophy, 
         external: true 
       },
